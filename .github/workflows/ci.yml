@@ -101,7 +101,7 @@ jobs:
 
       - name: Filter paths
         id: filter
-        uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           filters: |
             backend:
@@ -344,7 +344,7 @@ jobs:
       # silently lose both.
       - name: SonarCloud Scan
         id: sonar
-        uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995 # v6.0.0 (PINFO-194)
+        uses: SonarSource/sonarqube-scan-action@22918119ff8e1ca75a623e15c8296b6ea4fbe28f # v6.0.0 (PINFO-194)
         # First attempt never fails the job on its own — the retry below (or its
         # success) decides the outcome.
         continue-on-error: true
@@ -372,7 +372,7 @@ jobs:
 
       - name: SonarCloud Scan (retry after transient 403)
         if: steps.sonar.outcome == 'failure'
-        uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995 # v6.0.0 (PINFO-194)
+        uses: SonarSource/sonarqube-scan-action@22918119ff8e1ca75a623e15c8296b6ea4fbe28f # v6.0.0 (PINFO-194)
         # The retry is what actually gates the PR. Still non-blocking on a
         # develop push — the merged commit already passed the gate on its PR,
         # so a post-merge flake must not red `develop`.
